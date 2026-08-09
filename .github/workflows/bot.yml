@@ -1,0 +1,29 @@
+name: Run Telegram Bot
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [start_bot]
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install aiogram playwright moviepy requests
+          playwright install chromium
+
+      - name: Run Bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: |
+          python main.py
