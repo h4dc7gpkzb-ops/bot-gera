@@ -5,7 +5,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 
 # Токен твоего бота
-TOKEN = "8837764194:AAEXdezWkbVI5PqKfoAn0ep4jkjnhs7rkdw"
+TOKEN = "8880505690:AAFdIdb0LRmNnNU8i2_7PIsFBgm66nxnxuE"
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
