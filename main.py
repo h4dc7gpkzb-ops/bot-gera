@@ -75,4 +75,5 @@ async def process_user_edit(message: types.Message, state: FSMContext):
     await state.clear()
 
 if __name__ == "__main__":
-    asyncio.run(dp.start_polling(bot))
+    # drop_pending_updates=True сбрасывает старые зависшие запросы в Telegram
+    asyncio.run(dp.start_polling(bot, drop_pending_updates=True))
